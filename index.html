@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DecentHelper</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">✦ DecentHelper</div>
+            <div class="badge" id="user-badge">Гость</div>
+        </header>
+
+        <!-- Вкладка: Главная (Чат + Режимы) -->
+        <section id="tab-home" class="tab active">
+            <h2>Написать боту</h2>
+            <p class="subtitle">Сообщение сразу улетит в чат с DecentHelper.</p>
+
+            <div class="chat-box">
+                <input type="text" id="chat-input" placeholder="Спроси что угодно..." autocomplete="off">
+                <button class="btn-primary" onclick="submitChat()">Отправить</button>
+            </div>
+
+            <h2>Выбери режим бота</h2>
+            <p class="subtitle">Переключение сразу применится в чате с ботом.</p>
+
+            <div class="cards">
+                <button class="card" onclick="sendAction('set_mode', { mode: 'normal' })">
+                    <span class="card-icon">⚡</span>
+                    <div>
+                        <div class="card-title">Обычный (быстрый)</div>
+                        <div class="card-desc">Мгновенные ответы без лишней воды</div>
+                    </div>
+                </button>
+                <button class="card" onclick="sendAction('set_mode', { mode: 'thinking' })">
+                    <span class="card-icon">🧠</span>
+                    <div>
+                        <div class="card-title">Думающий (глубокий)</div>
+                        <div class="card-desc">Подробный разбор сложных задач</div>
+                    </div>
+                </button>
+                <button class="card" onclick="sendAction('set_mode', { mode: 'game' })">
+                    <span class="card-icon">🎮</span>
+                    <div>
+                        <div class="card-title">Игровой (ведущий)</div>
+                        <div class="card-desc">Данетки, Кто я? и текстовые квесты</div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn-secondary" onclick="sendAction('quiz')">❓ Викторина</button>
+                <button class="btn-secondary" onclick="sendAction('top')">🏆 Топ чата</button>
+                <button class="btn-danger" onclick="sendAction('reset')">🗑 Сбросить историю</button>
+            </div>
+        </section>
+
+        <!-- Вкладка: Картинки -->
+        <section id="tab-draw" class="tab">
+            <h2>🎨 Генерация картинок</h2>
+            <p class="subtitle">Опиши идею — бот нарисует и пришлёт в чат.</p>
+            <textarea id="draw-prompt" rows="4" placeholder="Например: неоновый кот в ночном Токио под дождём"></textarea>
+            <button class="btn-primary" onclick="submitDraw()">Сгенерировать</button>
+        </section>
+
+        <!-- Вкладка: Презентации -->
+        <section id="tab-slides" class="tab">
+            <h2>📊 Презентация (.pptx)</h2>
+            <p class="subtitle">Укажи тему — бот соберёт слайды с дизайном и иллюстрациями.</p>
+            <input type="text" id="slides-topic" placeholder="Например: Будущее искусственного интеллекта">
+            <button class="btn-primary" onclick="submitSlides()">Создать презентацию</button>
+        </section>
+
+        <!-- Вкладка: Подписка -->
+        <section id="tab-sub" class="tab">
+            <h2>⭐ Подписка</h2>
+            <p class="subtitle">Доступ к премиум-функциям и повышенным лимитам.</p>
+            <div class="sub-card">
+                <div class="sub-price">$5 <span>/ месяц</span></div>
+                <ul class="sub-list">
+                    <li>Приоритетная генерация картинок</li>
+                    <li>Безлимитные презентации .pptx</li>
+                    <li>Доступ к новым функциям</li>
+                </ul>
+                <button class="btn-primary" onclick="sendAction('subscribe')">Оформить подписку</button>
+            </div>
+        </section>
+
+        <!-- Нижняя навигация -->
+        <nav class="nav">
+            <button class="nav-btn active" onclick="switchTab('home', this)">
+                <span>🏠</span>Меню
+            </button>
+            <button class="nav-btn" onclick="switchTab('draw', this)">
+                <span>🎨</span>Арт
+            </button>
+            <button class="nav-btn" onclick="switchTab('slides', this)">
+                <span>📊</span>Слайды
+            </button>
+            <button class="nav-btn" onclick="switchTab('sub', this)">
+                <span>⭐</span>Pro
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
